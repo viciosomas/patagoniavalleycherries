@@ -1,0 +1,456 @@
+
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--rojo:#C8102E;--rojo-dark:#9B0D22;--negro:#111;--blanco:#fff;--gris:#f2f2f2}
+  .sitio{font-family:'Montserrat',sans-serif;color:var(--negro);width:100%}
+
+  /* NAV */
+  .nav{
+    background:var(--negro);display:flex;align-items:center;
+    justify-content:space-between;padding:0 2.5rem;height:62px;
+    position:sticky;top:0;z-index:100;
+  }
+  .nav-logo{display:flex;align-items:center;gap:10px}
+  .nav-logo-ico{width:40px;height:40px;background:var(--rojo);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .nav-logo-txt{color:white;line-height:1.25}
+  .nav-logo-do{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .nav-logo-nombre{font-size:13px;font-weight:900;color:white;text-transform:uppercase;letter-spacing:.5px}
+  .nav-logo-sub{font-size:9px;color:var(--rojo);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:rgba(255,255,255,.75);font-size:11px;font-weight:600;text-decoration:none;letter-spacing:.5px;text-transform:uppercase}
+  .nav-links a:hover{color:var(--rojo)}
+
+  /* HERO */
+  .hero{
+    position:relative;width:100%;height:92vh;min-height:520px;
+    background:url('https://res.cloudinary.com/drjvfnt0t/image/upload/v1779546454/cerezas_sobre_cerezas_g_tvgzdi.png') center/cover no-repeat;
+    display:flex;align-items:flex-end;padding:0 3.5rem 5.5rem;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to right, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.1) 100%);
+  }
+  .hero-inner{position:relative;z-index:1;max-width:620px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--rojo);color:white;font-size:10px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;padding:6px 14px;
+    border-radius:2px;margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(38px,5.5vw,68px);font-weight:900;color:white;
+    line-height:1.05;margin-bottom:16px;text-transform:lowercase;letter-spacing:-1px;
+  }
+  .hero h1 em{color:var(--rojo);font-style:normal}
+  .hero-sub{
+    color:rgba(255,255,255,.82);font-size:15px;line-height:1.75;
+    margin-bottom:30px;max-width:460px;
+  }
+  .btn-outline{
+    display:inline-block;border:2px solid white;color:white;
+    padding:12px 30px;border-radius:30px;font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+  }
+  .btn-outline:hover{background:white;color:var(--negro)}
+  .btn-rojo{
+    display:inline-block;background:var(--rojo);color:white;
+    padding:14px 32px;border-radius:30px;font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+  }
+
+  /* FRANJA NORMATIVA */
+  .franja-do{
+    background:var(--negro);color:white;
+    display:flex;align-items:center;justify-content:center;
+    gap:20px;padding:13px 2rem;flex-wrap:wrap;
+  }
+  .franja-do span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.6}
+  .franja-do strong{color:var(--rojo);font-size:11px;letter-spacing:1px}
+  .franja-sep{color:rgba(255,255,255,.25);font-size:12px}
+
+  /* SECCIÓN VALLE */
+  .sec-valle{
+    position:relative;padding:90px 2rem;text-align:center;
+    background:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546453/mapa_los_antiguos_qd7x44.jpg') center/cover no-repeat;
+  }
+  .sec-valle::before{
+    content:'';position:absolute;inset:0;
+    background:rgba(255,255,255,.84);
+  }
+  .sec-valle-inner{position:relative;z-index:1}
+  .sec-valle h2{
+    font-size:clamp(26px,4vw,46px);font-weight:900;color:var(--rojo);
+    text-transform:uppercase;letter-spacing:2px;margin-bottom:18px;
+  }
+  .sec-valle p{
+    font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;
+    color:#333;line-height:1.9;max-width:680px;margin:0 auto 32px;
+  }
+
+  /* STATS */
+  .stats-franja{background:var(--negro);display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat-item{padding:30px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+  .stat-item:last-child{border-right:none}
+  .stat-n{font-size:32px;font-weight:900;color:var(--rojo);line-height:1;display:block;margin-bottom:6px}
+  .stat-n sup{font-size:16px}
+  .stat-l{font-size:10px;color:rgba(255,255,255,.55);letter-spacing:1.5px;text-transform:uppercase}
+  .stat-note{font-size:9px;color:rgba(255,255,255,.3);display:block;margin-top:3px}
+
+  /* BLOQUES 2 COLUMNAS */
+  .bloques-img{display:grid;grid-template-columns:1fr 1fr}
+  .bloque-img{position:relative;height:440px;overflow:hidden}
+  .bloque-bg{
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    transition:transform .5s ease;
+  }
+  .bloque-img:hover .bloque-bg{transform:scale(1.05)}
+  .bloque-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.1) 55%);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:30px;
+  }
+  .bloque-tag{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:white;opacity:.65;margin-bottom:8px}
+  .bloque-titulo{font-size:20px;font-weight:900;color:white;line-height:1.25;margin-bottom:16px}
+  .bloque-link{
+    display:inline-block;border:1.5px solid white;color:white;
+    padding:7px 18px;border-radius:20px;font-size:10px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;text-decoration:none;width:fit-content;
+  }
+
+  /* TIPICIDAD */
+  .sec-tipicidad{padding:68px 2rem;background:white}
+  .sec-tit{font-size:clamp(20px,2.8vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:2px;text-align:center;margin-bottom:6px}
+  .sec-subtit{text-align:center;font-size:11px;color:#999;letter-spacing:1px;text-transform:uppercase;margin-bottom:44px}
+  .tip-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .tip-item{padding:30px 22px;border-right:1px solid var(--gris);text-align:center}
+  .tip-item:last-child{border-right:none}
+  .tip-num{font-size:34px;font-weight:900;color:var(--rojo);line-height:1;margin-bottom:8px}
+  .tip-num sup{font-size:16px}
+  .tip-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .tip-desc{font-size:11px;color:#777;line-height:1.65}
+
+  /* SECCIÓN OSCURA CENTRAL */
+  .sec-central{
+    position:relative;padding:110px 2rem;text-align:center;
+    background:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546454/canastos_con_cerezas_g_bgswqo.png') center/cover no-repeat;
+  }
+  .sec-central::before{
+    content:'';position:absolute;inset:0;
+    background:rgba(0,0,0,.65);
+  }
+  .sec-central-inner{position:relative;z-index:1}
+  .sec-central h2{
+    font-size:clamp(30px,5vw,62px);font-weight:900;color:white;
+    text-transform:uppercase;letter-spacing:3px;margin-bottom:8px;
+  }
+  .sec-central .claim{
+    font-size:clamp(14px,2vw,24px);font-weight:700;color:var(--rojo);
+    text-transform:uppercase;letter-spacing:4px;margin-bottom:36px;
+  }
+  .tres-pilares{display:flex;justify-content:center;gap:48px;margin-top:44px;flex-wrap:wrap}
+  .pilar{font-size:12px;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:2px;text-transform:uppercase}
+  .pilar::before{content:'— '}
+
+  /* SECCIÓN DO: imagen + bloque rojo */
+  .sec-do{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+  .sec-do-img{
+    background:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546297/empaque_shodgu.jpg') center/cover no-repeat;
+    min-height:420px;
+  }
+  .sec-do-txt{
+    background:var(--rojo);padding:60px 48px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .sec-do-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px}
+  .sec-do-txt h3{font-size:clamp(20px,2.2vw,30px);font-weight:900;color:white;text-transform:uppercase;letter-spacing:1px;line-height:1.2;margin-bottom:18px}
+  .sec-do-txt p{font-size:13px;color:rgba(255,255,255,.82);line-height:1.8;margin-bottom:26px}
+  .btn-white{
+    display:inline-block;background:white;color:var(--rojo);
+    padding:12px 28px;border-radius:30px;font-size:10px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;text-decoration:none;width:fit-content;
+  }
+
+  /* LOGOS */
+  .logos-franja{
+    background:var(--gris);padding:28px 2rem;
+    display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
+  }
+  .logo-inst{
+    background:white;border-radius:3px;padding:9px 16px;
+    font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    color:#666;border:1px solid #ddd;
+  }
+
+  /* NOVEDADES */
+  .sec-notas{padding:68px 2rem;background:white}
+  .notas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .nota-card{border:1px solid #eee;border-radius:3px;overflow:hidden}
+  .nota-card-img{height:170px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px}
+  .nota-card-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:white;background:var(--rojo);padding:3px 8px;border-radius:2px}
+  .nota-card-body{padding:18px}
+  .nota-card-fecha{font-size:10px;color:#aaa;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+  .nota-card-tit{font-size:13px;font-weight:700;line-height:1.45;margin-bottom:10px}
+  .nota-card-link{font-size:10px;color:var(--rojo);font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+
+  /* FOOTER */
+  .footer{background:var(--negro);padding:48px 2.5rem 24px}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+  .foot-do{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+  .foot-nombre{font-size:14px;font-weight:900;color:white;text-transform:uppercase;margin-bottom:2px}
+  .foot-sub{font-size:10px;color:var(--rojo);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+  .foot-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.7}
+  .foot-col h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px}
+  .foot-col a{display:block;font-size:12px;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:8px}
+  .foot-col a:hover{color:var(--rojo)}
+  .foot-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+  .foot-bot span{font-size:10px;color:rgba(255,255,255,.22)}
+  .foot-bot a{font-size:10px;color:var(--rojo);text-decoration:none}
+</style>
+
+<div class="sitio">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-ico">&#127826;</div>
+      <div class="nav-logo-txt">
+        <div class="nav-logo-do">D.O.</div>
+        <div class="nav-logo-nombre">Cereza de Los Antiguos</div>
+        <div class="nav-logo-sub">Patagonia &mdash; Argentina</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#">La Cereza</a>
+      <a href="do.html">La Denominaci&oacute;n</a>
+      <a href="el-valle.html">El Valle</a>
+      <a href="#">Producci&oacute;n</a>
+      <a href="#">Mercados</a>
+      <a href="#">Novedades</a>
+      <a href="#">Contacto</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">&#127941;&nbsp; Denominaci&oacute;n de Origen &mdash; Res. 49/2025</div>
+      <h1>cereza<br>de los antiguos,<br><em>pat&aacute;gonica.</em></h1>
+      <p class="hero-sub">
+        Calidad &uacute;nica certificada por el origen.<br>
+        La zona m&aacute;s austral del mundo<br>en producir cereza dulce.
+      </p>
+      <a href="do.html" class="btn-outline">Conocer la DO</a>
+    </div>
+  </section>
+
+  <!-- FRANJA -->
+  <div class="franja-do">
+    <span>Ley 25.380 &middot; modificatoria 25.966</span>
+    <span class="franja-sep">/</span>
+    <strong>Resoluci&oacute;n N&deg; 49/2025 &mdash; SAGyP</strong>
+    <span class="franja-sep">/</span>
+    <span>Ministerio de Econom&iacute;a &middot; Rep&uacute;blica Argentina</span>
+  </div>
+
+  <!-- EL VALLE -->
+  <section class="sec-valle">
+    <div class="sec-valle-inner">
+      <h2>El Valle de Los Antiguos</h2>
+      <p>
+        Un microclima &uacute;nico a orillas del Lago Buenos Aires.<br>
+        Amplitud t&eacute;rmica, alta luminosidad y baja humedad relativa.<br>
+        La combinaci&oacute;n que produce la cereza m&aacute;s dulce del fin del mundo.
+      </p>
+      <a href="el-valle.html" class="btn-rojo">Conocer el valle</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-franja">
+    <div class="stat-item">
+      <span class="stat-n">&gt;16,2&deg;<sup>Brix</sup></span>
+      <span class="stat-l">Dulzor certificado</span>
+      <span class="stat-note">M&iacute;nimo protocolo DO</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n">205</span>
+      <span class="stat-l">m.s.n.m.</span>
+      <span class="stat-note">Costa sur Lago Buenos Aires</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n">60&ndash;70<sup>%</sup></span>
+      <span class="stat-l">Se exporta</span>
+      <span class="stat-note">Medio Oriente, Europa, China</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n">+50<sup>a&ntilde;os</sup></span>
+      <span class="stat-l">Tradici&oacute;n cerecera</span>
+      <span class="stat-note">2 generaciones de productores</span>
+    </div>
+  </div>
+
+  <!-- BLOQUES 2 COLUMNAS -->
+  <div class="bloques-img">
+    <div class="bloque-img">
+      <div class="bloque-bg" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546298/cosecheros_g_nktz3i.png')"></div>
+      <div class="bloque-overlay">
+        <div class="bloque-tag">Producci&oacute;n</div>
+        <div class="bloque-titulo">Cosecha 100% manual,<br>saber hacer de generaciones</div>
+        <a href="#" class="bloque-link">Ver m&aacute;s</a>
+      </div>
+    </div>
+    <div class="bloque-img">
+      <div class="bloque-bg" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546453/arboles_de_cereza_g_wyxb2n.jpg')"></div>
+      <div class="bloque-overlay">
+        <div class="bloque-tag">Territorio</div>
+        <div class="bloque-titulo">Cerezos bajo el cielo<br>azul patag&oacute;nico</div>
+        <a href="#" class="bloque-link">Ver m&aacute;s</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPICIDAD -->
+  <section class="sec-tipicidad">
+    <div class="sec-tit">Tipicidad certificada</div>
+    <div class="sec-subtit">Cinco atributos que definen la cereza t&iacute;pica &mdash; Protocolo DO Res. 49/2025</div>
+    <div class="tip-grid">
+      <div class="tip-item">
+        <div class="tip-num">&gt;16,2&deg;<sup>Brix</sup></div>
+        <div class="tip-lbl">Dulzor</div>
+        <div class="tip-desc">La amplitud t&eacute;rmica del valle favorece la s&iacute;ntesis de az&uacute;cares durante la maduraci&oacute;n del fruto</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">&gt;72<sup>ID</sup></div>
+        <div class="tip-lbl">Firmeza</div>
+        <div class="tip-desc">Crocancia caracter&iacute;stica resultado del per&iacute;odo de formaci&oacute;n m&aacute;s extenso respecto a otras zonas</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">4&ndash;6<sup>Ctifl</sup></div>
+        <div class="tip-lbl">Color</div>
+        <div class="tip-desc">Rojo oscuro a caoba oscuro. Color homog&eacute;neo e intenso, atributo identitario del valle</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">&gt;18,8<sup>SST/AT</sup></div>
+        <div class="tip-lbl">Sabor y acidez</div>
+        <div class="tip-desc">Balance &uacute;nico entre dulzor y acidez percibida, definido por productores y elaboradores locales</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CENTRAL OSCURA -->
+  <section class="sec-central">
+    <div class="sec-central-inner">
+      <h2>Cereza de Los Antiguos</h2>
+      <div class="claim">Origen &middot; Calidad &middot; Patagonia</div>
+      <a href="#" class="btn-rojo">Ver el territorio</a>
+      <div class="tres-pilares">
+        <span class="pilar">M&aacute;s dulzor</span>
+        <span class="pilar">M&aacute;s firmeza</span>
+        <span class="pilar">M&aacute;s mercados</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DO -->
+  <div class="sec-do">
+    <div class="sec-do-img"></div>
+    <div class="sec-do-txt">
+      <div class="sec-do-eyebrow">Denominaci&oacute;n de Origen</div>
+      <h3>Una DO que protege<br>al productor<br>y al territorio</h3>
+      <p>
+        La DO Cereza del Valle de Los Antiguos &mdash; Patagonia es un instrumento
+        de pol&iacute;tica p&uacute;blica que asigna valor al territorio, protege a los productores
+        y construye soberan&iacute;a productiva desde el fin del mundo.
+        Abierta a todos los productores del valle que cumplan el protocolo.
+      </p>
+      <a href="https://www.argentina.gob.ar/noticias/la-denominacion-de-origen-cereza-del-valle-de-los-antiguos-patagonia-ya-es-oficial" class="btn-white">Conocer la denominaci&oacute;n</a>
+    </div>
+  </div>
+
+  <!-- LOGOS -->
+  <div class="logos-franja">
+    <div class="logo-inst">Consejo de la DO</div>
+    <div class="logo-inst">INTA AER Los Antiguos</div>
+    <div class="logo-inst">CAPCI</div>
+    <div class="logo-inst">SAGyP &mdash; Min. Econom&iacute;a</div>
+    <div class="logo-inst">Municipio Los Antiguos</div>
+    <div class="logo-inst">Prov. Santa Cruz</div>
+  </div>
+
+  <!-- NOVEDADES -->
+  <section class="sec-notas">
+    <div class="sec-tit" style="margin-bottom:32px">Novedades</div>
+    <div class="notas-grid">
+      <div class="nota-card">
+        <div class="nota-card-img" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546453/arboles_de_cereza_g_wyxb2n.jpg')">
+          <span class="nota-card-tag">Normativa</span>
+        </div>
+        <div class="nota-card-body">
+          <div class="nota-card-fecha">Abril 2025</div>
+          <div class="nota-card-tit">Res. 49/2025: el reconocimiento que tard&oacute; d&eacute;cadas</div>
+          <a href="#" class="nota-card-link">Leer m&aacute;s &rarr;</a>
+        </div>
+      </div>
+      <div class="nota-card">
+        <div class="nota-card-img" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546298/cosecheros_g_nktz3i.png')">
+          <span class="nota-card-tag">Exportaci&oacute;n</span>
+        </div>
+        <div class="nota-card-body">
+          <div class="nota-card-fecha">Febrero 2025</div>
+          <div class="nota-card-tit">La ventana de contrastaci&oacute;n que abre la DO al mundo</div>
+          <a href="#" class="nota-card-link">Leer m&aacute;s &rarr;</a>
+        </div>
+      </div>
+      <div class="nota-card">
+        <div class="nota-card-img" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546297/empaque_shodgu.jpg')">
+          <span class="nota-card-tag">Historia</span>
+        </div>
+        <div class="nota-card-body">
+          <div class="nota-card-fecha">Enero 2025</div>
+          <div class="nota-card-tit">Cincuenta a&ntilde;os de cereza en el Valle de Los Antiguos</div>
+          <a href="#" class="nota-card-link">Leer m&aacute;s &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="foot-do">D.O. &mdash; Denominaci&oacute;n de Origen</div>
+        <div class="foot-nombre">Cereza de Los Antiguos</div>
+        <div class="foot-sub">Patagonia &mdash; Santa Cruz &mdash; Argentina</div>
+        <p class="foot-desc">Sitio oficial del Consejo de la Denominaci&oacute;n de Origen Cereza del Valle de Los Antiguos &mdash; Patagonia. Resoluci&oacute;n N&deg; 49/2025 &middot; Ley 25.380.</p>
+      </div>
+      <div class="foot-col">
+        <h4>La cereza</h4>
+        <a href="#">La denominaci&oacute;n</a>
+        <a href="#">Tipicidad</a>
+        <a href="#">Producci&oacute;n</a>
+        <a href="#">Variedades</a>
+      </div>
+      <div class="foot-col">
+        <h4>El valle</h4>
+        <a href="#">Los Antiguos</a>
+        <a href="#">Territorio</a>
+        <a href="#">Microclima</a>
+        <a href="#">Turismo cerecero</a>
+      </div>
+      <div class="foot-col">
+        <h4>Institucional</h4>
+        <a href="#">Consejo de la DO</a>
+        <a href="#">INTA AER Los Antiguos</a>
+        <a href="#">CAPCI</a>
+        <a href="#">Contacto</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>&copy; 2025 DO Cereza de Los Antiguos &mdash; Patagonia</span>
+      <a href="#">Denominaci&oacute;n de Origen protegida &mdash; Ley 25.380</a>
+    </div>
+  </footer>
+
+</div>

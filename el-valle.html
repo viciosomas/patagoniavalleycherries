@@ -1,0 +1,592 @@
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Antiguos &mdash; El Valle &mdash; DO Cereza de Los Antiguos</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--rojo:#C8102E;--rojo-dark:#9B0D22;--negro:#111;--blanco:#fff;--gris:#f2f2f2}
+  .sitio{font-family:'Montserrat',sans-serif;color:var(--negro);width:100%}
+
+  /* NAV */
+  .nav{
+    background:var(--negro);display:flex;align-items:center;
+    justify-content:space-between;padding:0 2.5rem;height:62px;
+    position:sticky;top:0;z-index:100;
+  }
+  .nav-logo{display:flex;align-items:center;gap:10px}
+  .nav-logo-ico{width:40px;height:40px;background:var(--rojo);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .nav-logo-txt{color:white;line-height:1.25}
+  .nav-logo-do{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .nav-logo-nombre{font-size:13px;font-weight:900;color:white;text-transform:uppercase;letter-spacing:.5px}
+  .nav-logo-sub{font-size:9px;color:var(--rojo);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:rgba(255,255,255,.75);font-size:11px;font-weight:600;text-decoration:none;letter-spacing:.5px;text-transform:uppercase}
+  .nav-links a:hover{color:var(--rojo)}
+  .nav-links a.activo{color:var(--rojo)}
+
+  /* PAGE HERO */
+  .page-hero{
+    position:relative;width:100%;height:78vh;min-height:500px;
+    background:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546453/arboles_de_cereza_g_wyxb2n.jpg') center/cover no-repeat;
+    display:flex;align-items:flex-end;padding:0 3.5rem 5.5rem;
+  }
+  .page-hero::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to right,rgba(0,0,0,.78) 0%,rgba(0,0,0,.42) 58%,rgba(0,0,0,.15) 100%);
+  }
+  .page-hero-inner{position:relative;z-index:1;max-width:660px}
+  .page-hero-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+  .page-hero-breadcrumb a{color:rgba(255,255,255,.45);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
+  .page-hero-breadcrumb a:hover{color:var(--rojo)}
+  .page-hero-breadcrumb span{color:rgba(255,255,255,.28);font-size:10px}
+  .page-hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--rojo);color:white;font-size:10px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;padding:6px 14px;
+    border-radius:2px;margin-bottom:20px;
+  }
+  .page-hero h1{
+    font-size:clamp(40px,5.8vw,70px);font-weight:900;color:white;
+    line-height:1.02;margin-bottom:16px;text-transform:lowercase;letter-spacing:-2px;
+  }
+  .page-hero h1 em{color:var(--rojo);font-style:normal}
+  .page-hero-sub{
+    color:rgba(255,255,255,.78);font-size:14px;line-height:1.75;
+    margin-bottom:32px;max-width:480px;
+  }
+
+  /* BUTTONS */
+  .btn-outline{
+    display:inline-block;border:2px solid white;color:white;
+    padding:12px 30px;border-radius:30px;font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+  }
+  .btn-outline:hover{background:white;color:var(--negro)}
+  .btn-rojo{
+    display:inline-block;background:var(--rojo);color:white;
+    padding:14px 32px;border-radius:30px;font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+  }
+  .btn-white{
+    display:inline-block;background:white;color:var(--rojo);
+    padding:12px 28px;border-radius:30px;font-size:10px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;text-decoration:none;width:fit-content;
+  }
+
+  /* FRANJA ROJA LOCALIZACIÓN */
+  .franja-loc{
+    background:var(--rojo);color:white;
+    display:flex;align-items:center;justify-content:center;
+    gap:20px;padding:14px 2rem;flex-wrap:wrap;
+  }
+  .franja-loc span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.88;font-weight:700}
+  .franja-sep{opacity:.4;font-size:12px;font-weight:400}
+
+  /* SEC TIT / SUBTIT */
+  .sec-tit{font-size:clamp(20px,2.8vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:2px;text-align:center;margin-bottom:6px}
+  .sec-subtit{text-align:center;font-size:11px;color:#999;letter-spacing:1px;text-transform:uppercase;margin-bottom:44px}
+
+  /* INTRO SECTION (2 col) */
+  .sec-intro{padding:72px 2rem;background:white}
+  .sec-intro-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .sec-intro-txt h2{font-size:clamp(22px,3vw,36px);font-weight:900;text-transform:uppercase;letter-spacing:2px;color:var(--negro);margin-bottom:22px}
+  .sec-intro-txt p{font-size:14px;line-height:1.85;color:#444;margin-bottom:18px}
+  .sec-intro-txt p:last-child{margin-bottom:0}
+  .sec-intro-img{border-radius:2px;overflow:hidden;height:380px}
+  .sec-intro-img-bg{width:100%;height:100%;background-size:cover;background-position:center;transition:transform .5s ease}
+  .sec-intro-img:hover .sec-intro-img-bg{transform:scale(1.04)}
+
+  /* STATS */
+  .stats-franja{background:var(--negro);display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat-item{padding:30px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+  .stat-item:last-child{border-right:none}
+  .stat-n{font-size:32px;font-weight:900;color:var(--rojo);line-height:1;display:block;margin-bottom:6px}
+  .stat-n sup{font-size:16px}
+  .stat-l{font-size:10px;color:rgba(255,255,255,.55);letter-spacing:1.5px;text-transform:uppercase}
+  .stat-note{font-size:9px;color:rgba(255,255,255,.3);display:block;margin-top:3px}
+
+  /* CEREZA CAPITAL */
+  .sec-cereza{
+    position:relative;padding:100px 2rem;text-align:center;
+    background:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546454/cerezas_sobre_cerezas_g_tvgzdi.png') center/cover no-repeat;
+  }
+  .sec-cereza::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.68)}
+  .sec-cereza-inner{position:relative;z-index:1}
+  .sec-cereza-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--rojo);color:white;font-size:10px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;padding:7px 18px;
+    border-radius:2px;margin-bottom:24px;
+  }
+  .sec-cereza h2{
+    font-size:clamp(28px,5vw,58px);font-weight:900;color:white;
+    text-transform:uppercase;letter-spacing:3px;line-height:1.08;margin-bottom:20px;
+  }
+  .sec-cereza p{
+    font-size:14px;color:rgba(255,255,255,.76);line-height:1.85;
+    max-width:720px;margin:0 auto 20px;
+  }
+  .sec-cereza p:last-of-type{margin-bottom:0}
+
+  /* BLOQUES 2 COLUMNAS */
+  .bloques-img{display:grid;grid-template-columns:1fr 1fr}
+  .bloque-img{position:relative;height:400px;overflow:hidden}
+  .bloque-bg{
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    transition:transform .5s ease;
+  }
+  .bloque-img:hover .bloque-bg{transform:scale(1.05)}
+  .bloque-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.08) 55%);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:32px;
+  }
+  .bloque-tag{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:white;opacity:.65;margin-bottom:10px}
+  .bloque-titulo{font-size:18px;font-weight:900;color:white;line-height:1.25}
+
+  /* DESCRIPCIÓN GENERAL */
+  .sec-desc{padding:72px 2rem;background:var(--gris)}
+  .sec-desc-inner{max-width:900px;margin:0 auto}
+  .sec-desc h3{
+    font-size:clamp(14px,1.8vw,19px);font-weight:900;text-transform:uppercase;
+    letter-spacing:2px;color:var(--negro);margin:42px 0 14px;padding-top:4px;
+  }
+  .sec-desc h3:first-child{margin-top:0}
+  .sec-desc p{font-size:14px;line-height:1.85;color:#444;margin-bottom:18px}
+  .sec-desc p:last-child{margin-bottom:0}
+
+  /* CLIMA */
+  .sec-clima{padding:72px 2rem;background:white}
+  .sec-clima-inner{max-width:1000px;margin:0 auto}
+  .clima-intro{
+    font-size:14px;color:#555;line-height:1.8;margin:0 auto 36px;
+    max-width:780px;text-align:center;
+  }
+  .tabla-wrap{overflow-x:auto}
+  .tabla-clima{width:100%;border-collapse:collapse;font-size:11px;min-width:760px}
+  .tabla-clima th{
+    background:var(--negro);color:white;padding:11px 8px;
+    font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    text-align:center;white-space:nowrap;
+  }
+  .tabla-clima th:first-child{text-align:left;padding-left:16px;min-width:190px}
+  .tabla-clima td{
+    padding:10px 8px;text-align:center;border-bottom:1px solid #e8e8e8;
+    color:#444;font-weight:600;white-space:nowrap;
+  }
+  .tabla-clima td:first-child{
+    text-align:left;padding-left:16px;font-weight:700;
+    color:var(--negro);background:var(--gris);
+  }
+  .tabla-clima tr:last-child td{
+    background:var(--negro);color:rgba(255,255,255,.65);
+    font-weight:700;border-bottom:none;
+  }
+  .tabla-clima tr:last-child td:first-child{
+    color:white;background:var(--rojo);
+  }
+  .tabla-source{
+    font-size:10px;color:#bbb;letter-spacing:.5px;
+    margin-top:14px;text-align:right;
+  }
+
+  /* TURISMO */
+  .sec-turismo{
+    position:relative;padding:80px 2rem;
+    background:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546453/mapa_los_antiguos_qd7x44.jpg') center/cover no-repeat;
+  }
+  .sec-turismo::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.90)}
+  .sec-turismo-inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+  .sec-turismo h2{
+    font-size:clamp(24px,3.5vw,44px);font-weight:900;color:var(--rojo);
+    text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;
+  }
+  .sec-turismo-eyebrow{
+    font-size:10px;letter-spacing:2px;text-transform:uppercase;
+    color:#aaa;font-weight:700;margin-bottom:32px;
+  }
+  .sec-turismo p{font-size:14px;line-height:1.85;color:#333;margin-bottom:20px}
+  .sec-turismo p:last-child{margin-bottom:0}
+  .sec-turismo strong{color:var(--negro);font-weight:700}
+
+  /* TOPONIMIA */
+  .sec-toponimia{padding:80px 2rem;background:white}
+  .sec-toponimia-inner{max-width:900px;margin:0 auto}
+  .sec-toponimia-eyebrow{
+    font-size:10px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--rojo);font-weight:700;margin-bottom:10px;
+  }
+  .sec-toponimia h2{
+    font-size:clamp(22px,3vw,38px);font-weight:900;color:var(--negro);
+    text-transform:uppercase;letter-spacing:2px;margin-bottom:36px;
+  }
+  .sec-toponimia p{font-size:14px;line-height:1.85;color:#444;margin-bottom:20px}
+  .sec-toponimia p:last-child{margin-bottom:0}
+  .cita{
+    border-left:3px solid var(--rojo);padding:4px 0 4px 22px;
+    margin:32px 0;color:#333;font-size:14px;line-height:1.85;font-style:italic;
+  }
+  .cita strong{font-style:normal;color:var(--negro)}
+
+  /* POBLACIÓN */
+  .sec-poblacion{background:var(--negro);padding:72px 2rem}
+  .sec-poblacion-inner{max-width:900px;margin:0 auto}
+  .sec-poblacion h2{
+    font-size:clamp(22px,3vw,38px);font-weight:900;color:white;
+    text-transform:uppercase;letter-spacing:2px;margin-bottom:36px;
+  }
+  .pop-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:32px}
+  .pop-item{padding:28px 20px;border-right:1px solid rgba(255,255,255,.08);text-align:center}
+  .pop-item:last-child{border-right:none}
+  .pop-n{font-size:38px;font-weight:900;color:var(--rojo);line-height:1;display:block;margin-bottom:7px}
+  .pop-n sup{font-size:18px}
+  .pop-l{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase}
+  .pop-note{font-size:9px;color:rgba(255,255,255,.25);display:block;margin-top:4px}
+  .sec-poblacion p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.8}
+
+  /* CIUDADES HERMANAS */
+  .sec-hermanas{padding:44px 2rem;background:var(--gris);text-align:center}
+  .sec-hermanas-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+  .sec-hermanas-ciudad{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#555;
+    background:white;border:1px solid #ddd;padding:10px 22px;border-radius:3px;
+  }
+  .sec-hermanas-bandera{font-size:18px}
+
+  /* CTA VOLVER */
+  .sec-volver{
+    background:var(--rojo);padding:56px 2rem;text-align:center;
+  }
+  .sec-volver p{
+    font-size:12px;color:rgba(255,255,255,.65);letter-spacing:1.5px;
+    text-transform:uppercase;margin-bottom:22px;
+  }
+
+  /* FOOTER */
+  .footer{background:var(--negro);padding:48px 2.5rem 24px}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+  .foot-do{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+  .foot-nombre{font-size:14px;font-weight:900;color:white;text-transform:uppercase;margin-bottom:2px}
+  .foot-sub{font-size:10px;color:var(--rojo);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+  .foot-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.7}
+  .foot-col h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px}
+  .foot-col a{display:block;font-size:12px;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:8px}
+  .foot-col a:hover{color:var(--rojo)}
+  .foot-col a.activo{color:var(--rojo)}
+  .foot-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+  .foot-bot span{font-size:10px;color:rgba(255,255,255,.22)}
+  .foot-bot a{font-size:10px;color:var(--rojo);text-decoration:none}
+</style>
+
+<div class="sitio">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo" style="text-decoration:none">
+      <div class="nav-logo-ico">&#127826;</div>
+      <div class="nav-logo-txt">
+        <div class="nav-logo-do">D.O.</div>
+        <div class="nav-logo-nombre">Cereza de Los Antiguos</div>
+        <div class="nav-logo-sub">Patagonia &mdash; Argentina</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">La Cereza</a>
+      <a href="#">La Denominaci&oacute;n</a>
+      <a href="el-valle.html" class="activo">El Valle</a>
+      <a href="#">Producci&oacute;n</a>
+      <a href="#">Mercados</a>
+      <a href="#">Novedades</a>
+      <a href="#">Contacto</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <span style="color:rgba(255,255,255,.55)">El Valle</span>
+        <span>/</span>
+        <span style="color:rgba(255,255,255,.75)">Los Antiguos</span>
+      </div>
+      <div class="page-hero-badge">Santa Cruz &mdash; Patagonia Argentina</div>
+      <h1>los<br>antiguos,<br><em>patagonia.</em></h1>
+      <p class="page-hero-sub">
+        Localidad del Departamento Lago Buenos Aires,<br>
+        costa sur del Lago Buenos Aires, a 205 m.s.n.m.<br>
+        Capital Nacional de la Cereza.
+      </p>
+      <a href="index.html" class="btn-outline">Volver al inicio</a>
+    </div>
+  </section>
+
+  <!-- FRANJA LOCALIZACIÓN -->
+  <div class="franja-loc">
+    <span>1.056 km de R&iacute;o Gallegos</span>
+    <span class="franja-sep">/</span>
+    <span>Costa sur &middot; Lago Buenos Aires</span>
+    <span class="franja-sep">/</span>
+    <span>Noroeste &middot; Provincia de Santa Cruz</span>
+    <span class="franja-sep">/</span>
+    <span>Rep&uacute;blica Argentina</span>
+  </div>
+
+  <!-- INTRO GEOGRAFÍA -->
+  <section class="sec-intro">
+    <div class="sec-intro-inner">
+      <div class="sec-intro-txt">
+        <h2>El Valle de<br>Los Antiguos</h2>
+        <p>Los Antiguos es una localidad del Departamento Lago Buenos Aires de la provincia de Santa Cruz, en la regi&oacute;n Patag&oacute;nica de la Rep&uacute;blica Argentina.</p>
+        <p>Se encuentra a 1.056 km de R&iacute;o Gallegos, en el Noroeste de la provincia de Santa Cruz, en la costa sur del Lago Buenos Aires, y a orillas del r&iacute;o Los Antiguos. El entorno est&aacute; configurado por las estribaciones orientales de la cordillera de los Andes y la Meseta del Lago Buenos Aires.</p>
+        <p>Pese a que el clima de la zona es fr&iacute;o, el &aacute;rea de Los Antiguos se ve beneficiada por un clima benigno debido a que la poblaci&oacute;n se encuentra a una altitud baja, en una vertiente asoleada y con el influjo moderador de los vientos del cercano Oc&eacute;ano Pac&iacute;fico.</p>
+      </div>
+      <div class="sec-intro-img">
+        <div class="sec-intro-img-bg" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546453/mapa_los_antiguos_qd7x44.jpg')"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-franja">
+    <div class="stat-item">
+      <span class="stat-n">205</span>
+      <span class="stat-l">m.s.n.m.</span>
+      <span class="stat-note">Costa sur Lago Buenos Aires</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n">1.056<sup>km</sup></span>
+      <span class="stat-l">de R&iacute;o Gallegos</span>
+      <span class="stat-note">Noroeste de Santa Cruz</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n">4.655</span>
+      <span class="stat-l">Habitantes</span>
+      <span class="stat-note">Censo Nacional 2022</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n">57<sup>km</sup></span>
+      <span class="stat-l">de Perito Moreno</span>
+      <span class="stat-note">Ruta Provincial 43</span>
+    </div>
+  </div>
+
+  <!-- CAPITAL NACIONAL DE LA CEREZA -->
+  <section class="sec-cereza">
+    <div class="sec-cereza-inner">
+      <div class="sec-cereza-badge">&#127826; &mdash; Declarada Oficialmente</div>
+      <h2>Capital Nacional<br>de la Cereza</h2>
+      <p>Esto permite que en Los Antiguos se practique una agricultura intensiva, especialmente de frutos agrios: cerezas, frutillas, frambuesas, manzanas. La cereza es la que m&aacute;s se destaca; por tal raz&oacute;n Los Antiguos ha sido declarada la Capital Nacional de la Cereza, celebr&aacute;ndose durante cada enero una festividad con jineteadas, recitales folkl&oacute;ricos, fuegos artificiales y una fiesta de la cereza.</p>
+      <p>En el a&ntilde;o 2015 se llev&oacute; a cabo la primera edici&oacute;n del <strong style="color:white">CEREZA ROCK</strong>, evento organizado para promover la m&uacute;sica regional y el intercambio cultural de las localidades de la zona, reuniendo bandas y solistas de Rock, Heavy, Reggae y Hard Rock de Los Antiguos, Perito Moreno, Las Heras, Pico Truncado, Caleta Olivia, Comodoro Rivadavia y C&oacute;rdoba Capital.</p>
+    </div>
+  </section>
+
+  <!-- BLOQUES 2 COLUMNAS: ARQUITECTURA + FLORA -->
+  <div class="bloques-img">
+    <div class="bloque-img">
+      <div class="bloque-bg" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546298/cosecheros_g_nktz3i.png')"></div>
+      <div class="bloque-overlay">
+        <div class="bloque-tag">Arquitectura y Paisaje</div>
+        <div class="bloque-titulo">Estilo alpino,<br>canales de riego y con&iacute;feras</div>
+      </div>
+    </div>
+    <div class="bloque-img">
+      <div class="bloque-bg" style="background-image:url('https://res.cloudinary.com/drjvfnt0t/image/upload/q_auto/f_auto/v1779546453/arboles_de_cereza_g_wyxb2n.jpg')"></div>
+      <div class="bloque-overlay">
+        <div class="bloque-tag">Flora y Fauna</div>
+        <div class="bloque-titulo">Bosques de lenga, &ntilde;ire,<br>coihue y huemules</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESCRIPCIÓN: ARQUITECTURA + FLORA -->
+  <section class="sec-desc">
+    <div class="sec-desc-inner">
+      <h3>Arquitectura y Paisaje</h3>
+      <p>El pueblo est&aacute; embellecido por canales de riego que atraviesan las chacras rodeadas de con&iacute;feras. Dadas las intensas nevadas invernales &mdash;especialmente entre abril y agosto&mdash; las viviendas de la poblaci&oacute;n son en su mayor parte realizadas con techado a dos aguas, lo que le da un aspecto &ldquo;alpino&rdquo;, reforzado por la presencia de con&iacute;feras adornando las veredas y los patios.</p>
+      <p>El verano austral coincide con las cosechas, embelleciendo la zona por las flores de las cerezas y los rojos y amarillos de los campos de tulipanes.</p>
+
+      <h3>Flora y Fauna</h3>
+      <p>La zona naturalmente f&eacute;rtil tiene como flora aut&oacute;ctona bosques de lenga, &ntilde;ir&eacute; y coihue por donde merodean huemules y liebres, que principalmente se ven entre las seis y siete por la ma&ntilde;ana. Tambi&eacute;n prosperan espont&aacute;neamente con&iacute;feras.</p>
+      <p>El clima y los paisajes, as&iacute; como las posibilidades de pesca, deportes n&aacute;uticos, monta&ntilde;ismo y turismo de aventura le dan un se&ntilde;alado atractivo tur&iacute;stico. Se a&ntilde;aden al atractivo tur&iacute;stico interesantes vestigios arqueol&oacute;gicos. En las proximidades se encuentran minas de oro.</p>
+    </div>
+  </section>
+
+  <!-- CLIMA -->
+  <section class="sec-clima">
+    <div class="sec-clima-inner">
+      <div class="sec-tit">Clima</div>
+      <div class="sec-subtit">Par&aacute;metros clim&aacute;ticos promedio &mdash; Los Antiguos, Santa Cruz</div>
+      <p class="clima-intro">
+        El &aacute;rea de Los Antiguos goza de un clima mucho m&aacute;s benigno que las zonas circundantes. En invierno las temperaturas pueden bajar a &minus;20&nbsp;&deg;C, frente a los &minus;30&nbsp;&deg;C o &minus;35&nbsp;&deg;C de la meseta del Lago Buenos Aires. En verano el clima es de templado a fresco, con un promedio de 13&nbsp;&deg;C y m&aacute;ximas que superan los 20&nbsp;&deg;C. Las heladas invernales son frecuentes, pero nieva pocos d&iacute;as al a&ntilde;o.
+      </p>
+      <div class="tabla-wrap">
+        <table class="tabla-clima">
+          <thead>
+            <tr>
+              <th>Par&aacute;metro</th>
+              <th>Ene.</th>
+              <th>Feb.</th>
+              <th>Mar.</th>
+              <th>Abr.</th>
+              <th>May.</th>
+              <th>Jun.</th>
+              <th>Jul.</th>
+              <th>Ago.</th>
+              <th>Sep.</th>
+              <th>Oct.</th>
+              <th>Nov.</th>
+              <th>Dic.</th>
+              <th>Anual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Temp. media (&deg;C)</td>
+              <td>15</td><td>15</td><td>12</td><td>9</td><td>5</td><td>3</td>
+              <td>2</td><td>4</td><td>6</td><td>9</td><td>12</td><td>14</td><td>9</td>
+            </tr>
+            <tr>
+              <td>Precipitaci&oacute;n total (mm)</td>
+              <td>12</td><td>7</td><td>16</td><td>25</td><td>48</td><td>40</td>
+              <td>52</td><td>39</td><td>24</td><td>13</td><td>10</td><td>10</td><td>295</td>
+            </tr>
+            <tr>
+              <td>D&iacute;as de precipitaci&oacute;n (&ge;1&nbsp;mm)</td>
+              <td>2</td><td>2</td><td>3</td><td>5</td><td>7</td><td>6</td>
+              <td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>3</td><td>52</td>
+            </tr>
+            <tr>
+              <td>Horas de sol</td>
+              <td>493</td><td>406</td><td>400</td><td>387</td><td>307</td><td>276</td>
+              <td>298</td><td>335</td><td>369</td><td>434</td><td>468</td><td>508</td><td>4.681</td>
+            </tr>
+            <tr>
+              <td>Humedad relativa (%)</td>
+              <td>52</td><td>53</td><td>59</td><td>65</td><td>73</td><td>75</td>
+              <td>75</td><td>71</td><td>65</td><td>58</td><td>52</td><td>52</td><td>63</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tabla-source">Fuente: Weatherbase &mdash; Los Antiguos</p>
+    </div>
+  </section>
+
+  <!-- TURISMO -->
+  <section class="sec-turismo">
+    <div class="sec-turismo-inner">
+      <h2>Turismo</h2>
+      <div class="sec-turismo-eyebrow">Todo el a&ntilde;o &middot; Aventura, naturaleza y cultura</div>
+      <p>Los Antiguos es naturalmente un centro tur&iacute;stico todo el a&ntilde;o. Durante los prolongados inviernos la zona es propicia para los deportes invernales. Durante todo el a&ntilde;o la <strong>avenida 11 de julio</strong> &mdash;la principal de esta peque&ntilde;a ciudad&mdash; ofrece el atractivo de una feria artesanal que lleva hasta las escalinatas del edificio de la municipalidad.</p>
+      <p>Desde el centro c&iacute;vico se puede marchar al sudoeste hasta el <strong>mirador panor&aacute;mico Uendeunk</strong>; avanzando dos kil&oacute;metros m&aacute;s al sur se accede al <strong>mirador del Jeinimeni</strong>, desde el cual se observan las coloridas 420 hect&aacute;reas de la zona chacarera con sus cultivos floridos. Luego, el siempre nevado <strong>cerro Castillo</strong> y un camino de monta&ntilde;a que trepa los faldeos andinos cubiertos de con&iacute;feras y fag&aacute;ceas hasta la ladera del <strong>Monte Zeballos</strong> a 1.500 m.s.n.m.</p>
+      <p>Desde <strong>El Portezuelo</strong> &mdash;punto m&aacute;s alto del recorrido&mdash; se aprecia en toda su magnitud el gran lago Buenos Aires/Carrera con sus aguas azules y sus ocasionales t&eacute;mpanos. Desde all&iacute; se puede continuar viaje al rec&oacute;ndito <strong>Lago Posadas</strong>.</p>
+      <p>En las proximidades se encuentran la <strong>Cueva de las Manos</strong> &mdash;Monumento Hist&oacute;rico Nacional y Patrimonio Cultural de la Humanidad, con pinturas rupestres que figuran la caza de guanacos y huemules&mdash;, el <strong>Parque Nacional Perito Moreno</strong> unos 80 km al sur, y al oeste, en sector chileno, los parques nacionales Laguna San Rafael, Los Huemules y Patagonia, as&iacute; como los campos de hielo glaciar del monte San Valent&iacute;n.</p>
+      <p>En las chacras del valle es posible visitar y cosechar cerezas. En 2021 se inaugur&oacute; la <strong>Reserva Natural Urbana &ldquo;Laguna de los Juncos&rdquo;</strong>. Desde el a&ntilde;o 2000 se realiza la <strong>Fiesta del Lago</strong>, creada para fomentar la interacci&oacute;n con la naturaleza.</p>
+    </div>
+  </section>
+
+  <!-- TOPONIMIA -->
+  <section class="sec-toponimia">
+    <div class="sec-toponimia-inner">
+      <div class="sec-toponimia-eyebrow">Historia y origen del nombre</div>
+      <h2>Toponimia</h2>
+
+      <div class="cita">
+        El lugar fue llamado precisamente <em>Los Antiguos</em> porque all&iacute; iban a pasar su vejez los ancianos (&ldquo;antiguos&rdquo;) patagones de la gran parcialidad ah&oacute;nikenk, quienes llamaron al lugar <strong>i-keu-kenk</strong>: &ldquo;mis antepasados&rdquo;.
+      </div>
+
+      <p>Su fundaci&oacute;n espont&aacute;nea como poblaci&oacute;n con or&iacute;genes principalmente europeos data de 1900 con la llegada de la primera generaci&oacute;n de argentinos con linajes galeses. En 1906 se documenta la presencia del primer residente permanente, Arsenio Melo, aunque seis meses antes se estableci&oacute; como primer colono <strong>Trist&aacute;n Mart&iacute;nez</strong> y su mujer Ana Lacalle. Ana Mart&iacute;nez (1910&ndash;1911) fue la primera persona nacida en Los Antiguos.</p>
+
+      <p>Adem&aacute;s de una poblaci&oacute;n criolla con or&iacute;genes tanto indoamericanos como europeos &mdash;especialmente centroeuropeos y esteeuropeos&mdash; es interesante la presencia de linajes con or&iacute;genes cercanoorientales que arribaron hacia 1920.</p>
+
+      <p>En 1921, por decreto ley del Poder Ejecutivo Nacional, se crea la Colonia Mixta (agr&iacute;cola-ganadera) <strong>Leandro N. Alem</strong>, que luego recuperar&iacute;a el nombre de Los Antiguos. El <strong>22 de febrero de 1970</strong> obtiene la categor&iacute;a de municipalidad.</p>
+
+      <p>La peque&ntilde;a ciudad fue prosperando lenta aunque ininterrumpidamente a casi todo lo largo del siglo XX, pero en la noche del <strong>8 de agosto de 1991</strong> la erupci&oacute;n del volc&aacute;n Hudson &mdash;ubicado en el lado chileno&mdash; signific&oacute; un momento de grave crisis: huertas y bosques se vieron cubiertos por metros de ceniza volc&aacute;nica, causando la p&eacute;rdida de millones de ovejas y el repentino empobrecimiento de los pobladores. Pese a la cat&aacute;strofe, que no signific&oacute; v&iacute;ctimas humanas, Los Antiguos inici&oacute; su recuperaci&oacute;n principalmente mediante gestiones cooperativas.</p>
+
+      <p>La ruta provincial 43 la conecta con la ciudad de Perito Moreno (57 km al este). La c&eacute;lebre ruta nacional 40 conecta a Los Antiguos con la Cueva de las Manos, Patrimonio Cultural de la Humanidad, con pinturas rupestres de guanacos y huemules.</p>
+    </div>
+  </section>
+
+  <!-- POBLACIÓN -->
+  <section class="sec-poblacion">
+    <div class="sec-poblacion-inner">
+      <h2>Poblaci&oacute;n</h2>
+      <div class="pop-grid">
+        <div class="pop-item">
+          <span class="pop-n">4.655</span>
+          <span class="pop-l">Habitantes</span>
+          <span class="pop-note">Censo Nacional 2022</span>
+        </div>
+        <div class="pop-item">
+          <span class="pop-n">3.363</span>
+          <span class="pop-l">Habitantes</span>
+          <span class="pop-note">Censo Nacional 2010</span>
+        </div>
+        <div class="pop-item">
+          <span class="pop-n">+64<sup>%</sup></span>
+          <span class="pop-l">Crecimiento</span>
+          <span class="pop-note">2001&ndash;2010</span>
+        </div>
+      </div>
+      <p>En el censo 2022 la poblaci&oacute;n alcanz&oacute; 4.655 habitantes en 2.056 viviendas (2.334 hombres y 2.321 mujeres). El censo 2010 registr&oacute; 3.363 habitantes &mdash;1.766 varones y 1.597 mujeres&mdash;, lo que represent&oacute; un incremento del 64% frente a los 2.047 habitantes del censo anterior (INDEC, 2001).</p>
+    </div>
+  </section>
+
+  <!-- CIUDADES HERMANAS -->
+  <section class="sec-hermanas">
+    <div class="sec-hermanas-label">Ciudad hermana</div>
+    <div class="sec-hermanas-ciudad">
+      <span class="sec-hermanas-bandera">&#127467;&#127479;</span>
+      Itxassou &mdash; Francia
+    </div>
+  </section>
+
+  <!-- CTA VOLVER -->
+  <div class="sec-volver">
+    <p>Denominaci&oacute;n de Origen &middot; Cereza de Los Antiguos &middot; Patagonia</p>
+    <a href="index.html" class="btn-white">Volver al inicio</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="foot-do">D.O. &mdash; Denominaci&oacute;n de Origen</div>
+        <div class="foot-nombre">Cereza de Los Antiguos</div>
+        <div class="foot-sub">Patagonia &mdash; Santa Cruz &mdash; Argentina</div>
+        <p class="foot-desc">Sitio oficial del Consejo de la Denominaci&oacute;n de Origen Cereza del Valle de Los Antiguos &mdash; Patagonia. Resoluci&oacute;n N&deg; 49/2025 &middot; Ley 25.380.</p>
+      </div>
+      <div class="foot-col">
+        <h4>La cereza</h4>
+        <a href="#">La denominaci&oacute;n</a>
+        <a href="#">Tipicidad</a>
+        <a href="#">Producci&oacute;n</a>
+        <a href="#">Variedades</a>
+      </div>
+      <div class="foot-col">
+        <h4>El valle</h4>
+        <a href="el-valle.html" class="activo">Los Antiguos</a>
+        <a href="#">Territorio</a>
+        <a href="#">Microclima</a>
+        <a href="#">Turismo cerecero</a>
+      </div>
+      <div class="foot-col">
+        <h4>Institucional</h4>
+        <a href="#">Consejo de la DO</a>
+        <a href="#">INTA AER Los Antiguos</a>
+        <a href="#">CAPCI</a>
+        <a href="#">Contacto</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>&copy; 2025 DO Cereza de Los Antiguos &mdash; Patagonia</span>
+      <a href="#">Denominaci&oacute;n de Origen protegida &mdash; Ley 25.380</a>
+    </div>
+  </footer>
+
+</div>
